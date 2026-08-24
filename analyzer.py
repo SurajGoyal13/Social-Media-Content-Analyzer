@@ -102,39 +102,16 @@ def detect_hook(text):
 
 def sentiment_score(text):
     positive_words = {
-        "amazing",
-        "awesome",
-        "best",
-        "great",
-        "love",
-        "success",
-        "exciting",
-        "happy",
-        "powerful",
-        "win",
-        "growth",
-        "effective",
-        "improve",
-        "excellent",
-        "helpful",
-        "valuable"
+        "amazing", "awesome", "best", "great", "love",
+        "success", "exciting", "happy", "powerful",
+        "win", "growth", "effective", "improve",
+        "excellent", "helpful", "valuable"
     }
 
     negative_words = {
-        "bad",
-        "worst",
-        "hate",
-        "fail",
-        "failure",
-        "problem",
-        "poor",
-        "difficult",
-        "risk",
-        "loss",
-        "weak",
-        "error",
-        "boring",
-        "useless"
+        "bad", "worst", "hate", "fail", "failure",
+        "problem", "poor", "difficult", "risk",
+        "loss", "weak", "error", "boring", "useless"
     }
 
     words = re.findall(
@@ -212,26 +189,78 @@ def hashtag_score(text):
     return 50
 
 
-def engagement_score(text):
-    hook = detect_hook(text)
-    sentiment = sentiment_score(text)
-    cta = detect_cta(text)
-    hashtag_value = hashtag_score(text)
+def platform_score(platform, text):
+    hook = detect_hook(text)["strength"]
+    sentiment = sentiment_score(text)["score"]
     readability = readability_score(text)
 
-    hook_score = hook["strength"]
-    sentiment_component = sentiment["score"]
+    hashtags = extract_hashtags(text)
+    cta = detect_cta(text)
+
+    hashtag_component = hashtag_score(text)
     cta_component = min(len(cta) * 20, 100)
 
-    score = (
-        hook_score * 0.35
-        + sentiment_component * 0.20
-        + cta_component * 0.20
-        + hashtag_value * 0.15
-        + readability * 0.10
-    )
+    platform = (platform or "General").lower()
 
-    return round(score)
+    if platform == "instagram":
+
+        score = (
+            hook * 0.35 +
+            hashtag_component * 0.25 +
+            cta_component * 0.20 +
+            sentiment * 0.10 +
+            readability * 0.10
+        )
+
+    elif platform == "linkedin":
+
+        score = (
+            hook * 0.20 +
+            readability * 0.25 +
+            sentiment * 0.20 +
+            cta_component * 0.20 +
+            hashtag_component * 0.15
+        )
+
+        if word_count(text) >= 40:
+            score += 5
+
+    elif platform == "x / twitter":
+
+        score = (
+            hook * 0.40 +
+            readability * 0.25 +
+            cta_component * 0.15 +
+            sentiment * 0.10 +
+            hashtag_component * 0.10
+        )
+
+        if word_count(text) <= 50:
+            score += 5
+        else:
+            score -= 10
+
+    elif platform == "facebook":
+
+        score = (
+            cta_component * 0.30 +
+            sentiment * 0.20 +
+            hook * 0.20 +
+            readability * 0.15 +
+            hashtag_component * 0.15
+        )
+
+    else:
+
+        score = (
+            hook * 0.35 +
+            sentiment * 0.20 +
+            cta_component * 0.20 +
+            hashtag_component * 0.15 +
+            readability * 0.10
+        )
+
+    return max(0, min(100, round(score)))
 
 
 def generate_suggestions(text):
@@ -337,7 +366,11 @@ def analyze_text(text, platform="General"):
     mentions = extract_mentions(text)
     cta = detect_cta(text)
     readability = readability_score(text)
-    engagement = engagement_score(text)
+
+    score = platform_score(
+        platform,
+        text
+    )
 
     suggestions = generate_suggestions(text)
 
@@ -357,6 +390,6 @@ def analyze_text(text, platform="General"):
         "mentions": mentions,
         "cta": cta,
         "readability": readability,
-        "engagement_score": engagement,
+        "engagement_score": score,
         "suggestions": suggestions
     }
