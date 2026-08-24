@@ -1,0 +1,8 @@
+PyMuPDF
+pytesseract
+Pillow
+streamlit
+pandas
+nltk
+textblob
+python-multipart
