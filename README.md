@@ -1,12 +1,12 @@
 # 📊 Social Media Content Analyzer
 
-An intelligent document-based application that analyzes **social media content from PDFs and images**, evaluates content quality, and generates **platform-specific engagement insights and actionable recommendations**.
+An intelligent document-based application that analyzes **social media content from PDFs and images**, evaluates content characteristics using rule-based analysis, and generates **platform-specific engagement insights and actionable recommendations**.
 
-The application combines document text extraction, OCR, content analysis, and platform-aware scoring into an interactive Streamlit interface.
+The application combines document text extraction, OCR for images, content analysis, and platform-aware scoring into an interactive Streamlit interface.
 
 ## 🚀 Live Demo
 
-👉 **[Try the Social Media Content Analyzer](https://social-media-content-analyzer-13.streamlit.app/)**
+👉 [**Try the Social Media Content Analyzer**](https://social-media-content-analyzer-13.streamlit.app/)
 
 ---
 
@@ -14,41 +14,44 @@ The application combines document text extraction, OCR, content analysis, and pl
 
 ### 📄 Document & Image Processing
 
-* Upload PDF documents or images
-* Drag-and-drop and file picker support
-* Automatic file-type detection
-* Text extraction from digital PDFs
-* OCR-based extraction from scanned PDFs and images
-* Extracted-text preview
+- Upload PDF documents or images
+- Drag-and-drop and file picker support
+- PDF text extraction using PyMuPDF
+- OCR-based text extraction from images using Tesseract
+- Extracted-text preview
+- Support for common image formats including PNG, JPG, JPEG, BMP, TIFF, and WEBP
 
-### 🔍 Content Analysis
+### 🔍 Rule-Based Content Analysis
 
-* Hook strength analysis
-* Sentiment analysis
-* Hashtag analysis
-* Call-to-action detection
-* Readability analysis
-* Content-quality evaluation
+- Hook strength analysis
+- Sentiment analysis
+- Hashtag analysis
+- Call-to-action detection
+- Readability analysis
+- Content-quality signals
+- Platform-specific engagement scoring
+- Actionable recommendations
 
 ### 📱 Platform-Aware Analysis
 
 Supports:
 
-* Instagram
-* LinkedIn
-* X / Twitter
-* Facebook
-* General social media content
+- Instagram
+- LinkedIn
+- X / Twitter
+- Facebook
+- General social media content
 
-The selected platform influences the engagement scoring and recommendations generated for the uploaded content.
+The selected platform influences the scoring methodology and recommendations generated for the analyzed content.
 
 ### 📈 Engagement Insights
 
-* Engagement score out of 100
-* Platform-specific scoring
-* Actionable recommendations
-* Loading feedback during analysis
-* Error handling for unreadable or unsupported content
+- Engagement score out of 100
+- Platform-specific scoring
+- Actionable recommendations
+- Loading feedback during analysis
+- Error handling for unreadable or unsupported content
+- Extracted-content preview
 
 ---
 
@@ -58,24 +61,24 @@ The selected platform influences the engagement scoring and recommendations gene
                  PDF / Image Upload
                          │
                          ▼
-                File Type Detection
+                  File Type Handling
                          │
               ┌──────────┴──────────┐
               ▼                     ▼
-       Digital PDF              Image / Scan
+          Digital PDF              Image
               │                     │
               ▼                     ▼
          PyMuPDF               Tesseract OCR
               │                     │
               └──────────┬──────────┘
                          ▼
-                  Extracted Text
+                   Extracted Text
                          │
                          ▼
-                 Text Preprocessing
+                  Text Preprocessing
                          │
                          ▼
-              Content Analysis Engine
+               Rule-Based Content Analysis
                          │
         ┌────────────────┼────────────────┐
         ▼                ▼                ▼
@@ -84,32 +87,37 @@ The selected platform influences the engagement scoring and recommendations gene
         │                │                │
         └────────────────┼────────────────┘
                          ▼
-                CTA + Readability
-                    Analysis
+                 CTA + Readability
+                     Analysis
                          │
                          ▼
-              Platform-Specific Scoring
+               Platform-Specific Scoring
                          │
                          ▼
-              Engagement Score / 100
+               Engagement Score / 100
                          │
                          ▼
-             Actionable Recommendations
+              Actionable Recommendations
 ```
 
 ---
 
 ## 🧠 How It Works
 
-The application first determines whether the uploaded content is a PDF or image.
+The application processes uploaded content according to its format:
 
-* **Digital PDFs** are processed using **PyMuPDF**.
-* **Scanned PDFs and images** are processed using **Tesseract OCR**.
-* Extracted text is cleaned and passed to the content-analysis pipeline.
-* The analyzer evaluates multiple content characteristics such as hooks, sentiment, hashtags, calls to action, and readability.
-* The selected social media platform is used to generate platform-specific scoring and recommendations.
+- **PDFs** are processed using **PyMuPDF** to extract available text.
+- **Images** are processed using **Tesseract OCR** to extract text.
+- Extracted text is cleaned and passed to the content-analysis pipeline.
+- The analyzer evaluates multiple content characteristics, including hooks, sentiment, hashtags, calls to action, and readability.
+- The selected social media platform determines the scoring methodology and recommendations.
+- The resulting analysis is presented through the Streamlit interface.
 
-This creates a complete pipeline from **raw document → extracted text → content analysis → engagement score → recommendations**.
+This creates a complete pipeline from:
+
+**raw document/image → text extraction → content analysis → platform-specific scoring → recommendations**
+
+> Scanned PDFs without selectable text should be uploaded as images for OCR-based analysis.
 
 ---
 
@@ -117,17 +125,35 @@ This creates a complete pipeline from **raw document → extracted text → cont
 
 The application evaluates content using multiple signals:
 
-| Analysis               | Purpose                                                          |
-| ---------------------- | ---------------------------------------------------------------- |
-| **Hook Strength**      | Evaluates how effectively the content captures initial attention |
-| **Sentiment**          | Identifies the overall sentiment of the content                  |
-| **Hashtag Analysis**   | Evaluates hashtag usage and patterns                             |
-| **CTA Detection**      | Detects calls to action within the content                       |
-| **Readability**        | Evaluates how easy the content is to read                        |
-| **Engagement Scoring** | Combines analyzed signals into an engagement score               |
-| **Platform Analysis**  | Adapts scoring and recommendations to the selected platform      |
+| Analysis | Purpose |
+|----------|---------|
+| **Hook Strength** | Evaluates the presence and strength of attention-grabbing opening content |
+| **Sentiment** | Determines the overall sentiment using rule-based analysis |
+| **Hashtag Analysis** | Evaluates hashtag usage and patterns |
+| **CTA Detection** | Detects calls to action within the content |
+| **Readability** | Evaluates how easy the extracted text is to read |
+| **Engagement Scoring** | Combines analyzed signals into an engagement score |
+| **Platform Analysis** | Applies platform-specific scoring and recommendations |
 
-The resulting signals are combined to produce a **platform-specific engagement score out of 100** along with recommendations for improving the content.
+The resulting signals are combined to produce a **platform-specific engagement score out of 100** along with actionable recommendations.
+
+---
+
+## 📐 Scoring Methodology
+
+The application uses **platform-specific rule-based scoring**.
+
+Different social media platforms can place different importance on content characteristics such as:
+
+- Hook strength
+- Sentiment
+- Hashtag usage
+- Call-to-action presence
+- Readability
+
+The selected platform determines the scoring logic applied to the analyzed content.
+
+The resulting score is an **analytical indicator based on predefined rules**, not a prediction of actual social-media performance.
 
 ---
 
@@ -135,20 +161,25 @@ The resulting signals are combined to produce a **platform-specific engagement s
 
 ### Core
 
-* **Python**
-* **Streamlit**
+- **Python**
+- **Streamlit**
 
-### Document Processing
+### Document & Image Processing
 
-* **PyMuPDF**
-* **Pytesseract**
-* **Tesseract OCR**
-* **Pillow**
+- **PyMuPDF**
+- **Pytesseract**
+- **Tesseract OCR**
+- **Pillow**
 
 ### Text Analysis
 
-* **Regular Expressions**
-* Custom rule-based content analysis
+- **Regular Expressions**
+- Rule-based text analysis
+- Platform-specific scoring logic
+
+### Additional Libraries
+
+The project also uses the dependencies defined in `requirements.txt` for text processing and application functionality.
 
 ---
 
@@ -187,7 +218,7 @@ pip install -r requirements.txt
 
 ### 3. Install Tesseract OCR
 
-Tesseract OCR is required for image-based and scanned content.
+Tesseract OCR is required for image-based text extraction.
 
 For Streamlit deployment, the required system dependency is provided through:
 
@@ -196,6 +227,8 @@ packages.txt
 ```
 
 For local development, install Tesseract OCR for your operating system and ensure it is available to the application.
+
+> The application may use a local Tesseract installation when running outside the deployment environment.
 
 ### 4. Run the Application
 
@@ -225,27 +258,27 @@ The goal of this project is to demonstrate how unstructured content from real-wo
 
 It combines:
 
-* Document processing
-* OCR
-* Text preprocessing
-* Rule-based content analysis
-* Scoring systems
-* Platform-specific recommendation logic
-* Interactive web application development
+- Document processing
+- Image OCR
+- Text preprocessing
+- Rule-based content analysis
+- Scoring systems
+- Platform-specific recommendation logic
+- Interactive web application development
 
 ---
 
 ## 🔮 Future Improvements
 
-* 🤖 Semantic analysis using NLP or embeddings
-* 🧠 LLM-assisted content recommendations
-* 📊 Historical content comparison
-* 📈 Content-performance tracking
-* 🎯 More personalized recommendations
-* 📱 Support for additional social platforms
-* 🖼️ Improved OCR for complex layouts
-* 📑 Support for additional document formats
-* 📊 Analytics dashboard for multiple content items
+- 🤖 Semantic analysis using NLP or embeddings
+- 🧠 LLM-assisted content recommendations
+- 📊 Historical content comparison
+- 📈 Content-performance tracking
+- 🎯 More personalized recommendations
+- 📱 Support for additional social platforms
+- 🖼️ Improved OCR for complex layouts
+- 📑 Support for additional document formats
+- 📊 Analytics dashboard for multiple content items
 
 ---
 
@@ -255,11 +288,13 @@ The current version primarily uses **rule-based content analysis and predefined 
 
 Therefore, the system may not fully understand:
 
-* Context-dependent language
-* Sarcasm or nuanced sentiment
-* Industry-specific terminology
-* Complex visual layouts
-* Semantic relationships between concepts
+- Context-dependent language
+- Sarcasm or nuanced sentiment
+- Industry-specific terminology
+- Complex visual layouts
+- Semantic relationships between concepts
+
+The system analyzes **extracted text rather than the visual design or meaning of the original image itself**.
 
 The generated engagement score should therefore be treated as an **analytical indicator rather than a prediction of actual social-media performance**.
 
@@ -267,11 +302,13 @@ The generated engagement score should therefore be treated as an **analytical in
 
 ## 📌 Technical Notes
 
-* PyMuPDF is used for extracting text from digital PDFs.
-* Tesseract OCR is used for image-based and scanned content.
-* The application uses platform-specific scoring logic.
-* Content analysis is performed on extracted text.
-* The application is deployed using Streamlit.
+- PyMuPDF is used for extracting text from PDFs.
+- Tesseract OCR is used for extracting text from images.
+- Scanned PDFs without selectable text should be provided as images for OCR analysis.
+- The application uses platform-specific scoring logic.
+- Content analysis is performed on extracted text.
+- The application is deployed using Streamlit.
+- Local OCR availability depends on the Tesseract installation in the execution environment.
 
 ---
 
